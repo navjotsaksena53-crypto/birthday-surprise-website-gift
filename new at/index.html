@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Love Note</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInText {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes floatHearts {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); opacity: 0.2; }
+            50% { transform: translateY(-40px) rotateZ(15deg); opacity: 0.5; }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(209, 73, 119, 0.3), 0 20px 60px rgba(90, 45, 130, 0.2); }
+            50% { box-shadow: 0 0 50px rgba(209, 73, 119, 0.5), 0 20px 80px rgba(90, 45, 130, 0.3); }
+        }
+
+        @keyframes typewriter {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shimmer {
+            0% { left: -1000px; }
+            100% { left: 100%; }
+        }
+
+        /* === PAGE 1: QUESTION PAGE === */
+        .page1 {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fde2e4, #fff5f7);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .container {
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            font-size: 60px;
+            color: #d14977;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+            color: #3d2c2e;
+        }
+
+        h1 span {
+            color: #d14977;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        p {
+            color: #5f4b4d;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 14px 34px;
+            font-size: 18px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s ease-in-out;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #d14977, #b62c58);
+            color: white;
+            margin-right: 20px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: #ffffff;
+            border: 2px solid #e2d4d8;
+            color: #5a4a4a;
+            position: absolute;
+        }
+
+        /* === PAGE 2: GALLERY PAGE === */
+        .page2 {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5e6f0 0%, #e8d5f2 50%, #d9c9f0 100%);
+            padding: 60px 20px;
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page2.active {
+            display: block;
+        }
+
+        /* Floating hearts background */
+        @keyframes floatHearts {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); opacity: 0.3; }
+            50% { transform: translateY(-30px) rotateZ(10deg); opacity: 0.6; }
+        }
+
+        .heart-bg {
+            position: fixed;
+            font-size: 40px;
+            animation: floatHearts 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .gallery-header h2 {
+            font-size: 52px;
+            font-weight: 700;
+            color: #5a2d82;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-header p {
+            font-size: 18px;
+            color: #6b4a8c;
+            margin-bottom: 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .image-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(90, 45, 130, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            animation: slideUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .image-card:nth-child(1) { animation-delay: 0.1s; }
+        .image-card:nth-child(2) { animation-delay: 0.2s; }
+        .image-card:nth-child(3) { animation-delay: 0.3s; }
+        .image-card:nth-child(4) { animation-delay: 0.4s; }
+        .image-card:nth-child(5) { animation-delay: 0.5s; }
+        .image-card:nth-child(6) { animation-delay: 0.6s; }
+        .image-card:nth-child(7) { animation-delay: 0.7s; }
+        .image-card:nth-child(8) { animation-delay: 0.8s; }
+        .image-card:nth-child(9) { animation-delay: 0.9s; }
+        .image-card:nth-child(10) { animation-delay: 1.0s; }
+        .image-card:nth-child(11) { animation-delay: 1.1s; }
+        .image-card:nth-child(12) { animation-delay: 1.2s; }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-card:hover {
+            transform: scale(1.08) translateY(-10px);
+            box-shadow: 0 30px 80px rgba(90, 45, 130, 0.35);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+            filter: brightness(1);
+        }
+
+        .image-card:hover img {
+            filter: brightness(1.1);
+        }
+
+        .image-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 182, 193, 0.1) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .continue-btn {
+            display: block;
+            margin: 40px auto 0;
+            padding: 16px 48px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #d14977, #b62c58);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(209, 73, 119, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .continue-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 25px 60px rgba(209, 73, 119, 0.5);
+        }
+
+        .continue-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* === PAGE 3: LETTER PAGE === */
+        .page3 {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5e6f0 0%, #ffd6e8 25%, #ff99c8 75%, #ff66b2 100%);
+            padding: 80px 20px;
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page3.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Floating hearts for page 3 */
+        .heart-float {
+            position: fixed;
+            font-size: 50px;
+            animation: floatHearts 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glowing vignette */
+        .page3::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Letter card container */
+        .letter-container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 32px;
+            padding: 60px 40px;
+            box-shadow: 0 30px 100px rgba(90, 45, 130, 0.25);
+            animation: glowPulse 4s ease-in-out infinite, fadeIn 1.2s ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInText 1.5s ease-in-out;
+        }
+
+        .letter-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .letter-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            margin: 0 auto;
+            border-radius: 2px;
+            animation: fadeInText 2s ease-in-out;
+        }
+
+        .letter-content {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 18px;
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+            animation: fadeInText 2s ease-in-out;
+        }
+
+        .letter-content p {
+            margin-bottom: 24px;
+            animation: fadeInText 2.5s ease-in-out;
+        }
+
+        .letter-content p:nth-child(1) { animation-delay: 0.2s; }
+        .letter-content p:nth-child(2) { animation-delay: 0.4s; }
+        .letter-content p:nth-child(3) { animation-delay: 0.6s; }
+        .letter-content p:nth-child(4) { animation-delay: 0.8s; }
+        .letter-content p:nth-child(5) { animation-delay: 1s; }
+
+        .letter-signature {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInText 2.7s ease-in-out;
+        }
+
+        .letter-signature p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .letter-signature .name {
+            font-weight: 600;
+            font-size: 20px;
+            margin-top: 12px;
+        }
+
+        .start-over-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 16px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2));
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 2;
+            animation: fadeInText 3s ease-in-out;
+        }
+
+        .start-over-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.4));
+            box-shadow: 0 25px 60px rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .start-over-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Audio element (hidden) */
+        #bgAudio {
+            display: none;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: Question Page -->
+    <div class="page1" id="page1">
+        <div class="container">
+            <div class="heart">❤️</div>
+
+            <h1>Do you <span>even</span> love me?</h1>
+            <p>Choose wisely… 💕</p>
+
+            <button id="yesBtn">❤️ Yes!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Gallery Page -->
+    <div class="page2" id="page2">
+        <!-- Background floating hearts -->
+        <div class="heart-bg" style="left: 10%; top: 20%; animation-delay: 0s;">💕</div>
+        <div class="heart-bg" style="left: 80%; top: 60%; animation-delay: 2s;">💖</div>
+        <div class="heart-bg" style="left: 20%; top: 70%; animation-delay: 4s;">💗</div>
+        <div class="heart-bg" style="left: 85%; top: 30%; animation-delay: 1s;">💝</div>
+        <div class="heart-bg" style="left: 50%; top: 80%; animation-delay: 3s;">💓</div>
+
+        <div class="gallery-container">
+            <!-- Header -->
+            <div class="gallery-header">
+                <h2>Moments With You 💖</h2>
+                <p>Here are some of the memories that always make me smile.</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <div class="image-card">
+                    <img src="IMG_3248.JPG" alt="Memory 1">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_4857.JPG" alt="Memory 2">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_4856.JPG" alt="Memory 3">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_1242.JPG" alt="Memory 4">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_6035.JPG" alt="Memory 5">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_6036.JPG" alt="Memory 6">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_5190 - Copy.JPG" alt="Memory 7">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_5191 - Copy.JPG" alt="Memory 8">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_5192 - Copy.JPG" alt="Memory 9">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_5200 - Copy.JPG" alt="Memory 10">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_5197 - Copy.JPG" alt="Memory 11">
+                </div>
+                <div class="image-card">
+                    <img src="IMG_5195 - Copy.JPG" alt="Memory 12">
+                </div>
+            </div>
+
+            <!-- Continue Button -->
+            <button class="continue-btn" id="continueBtn">Continue to My Letter 💌</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Letter Page -->
+    <div class="page3" id="page3">
+        <!-- Background floating hearts -->
+        <div class="heart-float" style="left: 8%; top: 15%; animation-delay: 0s;">💕</div>
+        <div class="heart-float" style="left: 85%; top: 50%; animation-delay: 2s;">💖</div>
+        <div class="heart-float" style="left: 15%; top: 75%; animation-delay: 4s;">💗</div>
+        <div class="heart-float" style="left: 90%; top: 25%; animation-delay: 1s;">💝</div>
+        <div class="heart-float" style="left: 50%; top: 85%; animation-delay: 3s;">💓</div>
+
+        <!-- Letter Container -->
+        <div class="letter-container">
+            <!-- Letter Header -->
+            <div class="letter-header">
+                <h2>My Dear Athhuuu 💝</h2>
+                <div class="letter-divider"></div>
+            </div>
+
+            <!-- Letter Content -->
+            <div class="letter-content">
+                <p>From the moment you came into my life, something changed in me. Things started to feel lighter, easier, and somehow more meaningful. You didn’t just enter my days—you became a part of them in a way I never expected.</p>
+
+                <p>I want you to know how much you inspire me. The way you smile, the way you talk, the way you handle things in your life… it all teaches me something. You make me want to be a better person, not because you ask me to, but because your presence makes me feel safe and understood.</p>
+
+                <p>The memories we’ve made together stay close to my heart. The small moments—the late-night talks, the stupid jokes, the times we sat quietly without needing any words—these are the things I carry with me. They remind me that real connection isn’t loud or dramatic; it’s soft, steady, and honest.</p>
+
+                <p>With you, I’ve found a kind of comfort I didn’t know I needed. You feel like home—not a place, but a feeling where I can be myself without pretending. And that means more than anything.</p>
+
+                <p>I don’t know what the future holds, but I do know this: I’m grateful for you. For your kindness, your presence, and the way you make life a little easier just by being in it. This letter may not say everything I feel, but I hope it shows a small part of how much you matter to me.</p>
+            </div>
+
+            <!-- Signature -->
+            <div class="letter-signature">
+                <p>Forever yours,</p>
+                <p class="name">💕</p>
+            </div>
+
+            <!-- Start Over Button -->
+            <div style="text-align: center;">
+                <button class="start-over-btn" id="startOverBtn">Start Over 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bgAudio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const page1 = document.getElementById("page1");
+        const page2 = document.getElementById("page2");
+        const page3 = document.getElementById("page3");
+        const continueBtn = document.getElementById("continueBtn");
+        const startOverBtn = document.getElementById("startOverBtn");
+        const bgAudio = document.getElementById("bgAudio");
+
+        const messages = [
+            "Are you sure? 🤨",
+            "Really sure? 😒",
+            "Think again… 🤔",
+            "Last chance! 😤",
+            "You can't escape 😈",
+            "Please 🥺"
+        ];
+
+        let msgIndex = 0;
+
+        // Move 'No' button randomly whenever user tries to click it
+        noBtn.addEventListener("mouseover", moveButton);
+        noBtn.addEventListener("click", showWarning);
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 200);
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function showWarning() {
+            if (msgIndex < messages.length) {
+                alert(messages[msgIndex]);
+                msgIndex++;
+                moveButton();
+            } else {
+                alert("Okay fine 😭");
+            }
+        }
+
+        // Yes Button: Go to Gallery (Page 2)
+        yesBtn.addEventListener("click", () => {
+            page1.style.display = "none";
+            page2.classList.add("active");
+
+            // Play background music
+            bgAudio.play().catch(() => {
+                console.log("Autoplay prevented. Music will play on first interaction.");
+            });
+        });
+
+        // Continue Button: Go to Letter (Page 3)
+        continueBtn.addEventListener("click", () => {
+            page2.classList.remove("active");
+            page2.style.display = "none";
+            page3.classList.add("active");
+        });
+
+        // Start Over Button: Return to Home (Page 1)
+        startOverBtn.addEventListener("click", () => {
+            page3.classList.remove("active");
+            page3.style.display = "none";
+            page1.style.display = "flex";
+            msgIndex = 0; // Reset the No button warning counter
+        });
+
+        // Allow audio to play on user interaction
+        document.addEventListener("click", () => {
+            if (bgAudio.paused) {
+                bgAudio.play().catch(() => {});
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>
